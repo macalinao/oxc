@@ -117,7 +117,7 @@ pub fn check_ts_module_declaration<'a>(decl: &TSModuleDeclaration<'a>, ctx: &Sem
 pub fn check_ts_global_declaration<'a>(decl: &TSGlobalDeclaration<'a>, ctx: &SemanticBuilder<'a>) {
     check_ts_module_or_global_declaration(decl.span, ctx);
 
-    if !decl.declare && !ctx.in_ambient_scope() {
+    if !decl.declare && !ctx.in_ambient_context() {
         ctx.error(diagnostics::global_scope_augmentation_should_have_declare_modifier(
             decl.global_span,
         ));
@@ -179,7 +179,7 @@ pub fn check_class<'a>(class: &Class<'a>, ctx: &SemanticBuilder<'a>) {
         }
     }
 
-    if !ctx.scoping.scope_flags(class.scope_id()).is_ambient() {
+    if !ctx.in_ambient_context() {
         let mut is_in_overload_group = false;
         for (a, b) in class.body.body.iter().map(Some).chain(vec![None]).tuple_windows() {
             if let Some(ClassElement::MethodDefinition(a)) = a
@@ -243,8 +243,7 @@ pub fn check_method_definition<'a>(method: &MethodDefinition<'a>, ctx: &Semantic
 
     // Illegal to have `get foo();` or `set foo(a)`
     if method.kind.is_accessor() && is_empty_body && !is_abstract {
-        let is_declare = ctx.current_scope_flags().is_ambient();
-        if !is_declare {
+        if !ctx.in_ambient_context() {
             ctx.error(diagnostics::accessor_without_body(method.key.span()));
         }
     }

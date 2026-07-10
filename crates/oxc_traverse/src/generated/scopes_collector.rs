@@ -1465,14 +1465,11 @@ impl<'a> Visit<'a> for ChildScopeCollector {
 
     #[inline]
     fn visit_ts_enum_declaration(&mut self, it: &TSEnumDeclaration<'a>) {
-        {
-            let flags = if it.declare { ScopeFlags::Ambient } else { ScopeFlags::empty() };
-            self.visit_ts_enum_body(&it.body, flags);
-        }
+        self.visit_ts_enum_body(&it.body);
     }
 
     #[inline]
-    fn visit_ts_enum_body(&mut self, it: &TSEnumBody<'a>, _: ScopeFlags) {
+    fn visit_ts_enum_body(&mut self, it: &TSEnumBody<'a>) {
         self.add_scope(&it.scope_id);
     }
 

@@ -21,7 +21,7 @@ input_file: crates/oxc_semantic/tests/fixtures/typescript-eslint/type-declaratio
       },
       {
         "children": [],
-        "flags": "ScopeFlags(Function | Ambient)",
+        "flags": "ScopeFlags(Function)",
         "id": 3,
         "node": "Function(setAlignment)",
         "symbols": [

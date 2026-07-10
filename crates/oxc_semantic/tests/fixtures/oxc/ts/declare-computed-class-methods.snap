@@ -9,27 +9,27 @@ input_file: crates/oxc_semantic/tests/fixtures/oxc/ts/declare-computed-class-met
         "children": [
           {
             "children": [],
-            "flags": "ScopeFlags(StrictMode | Function | Ambient)",
+            "flags": "ScopeFlags(StrictMode | Function)",
             "id": 2,
             "node": "Function(<anonymous>)",
             "symbols": []
           },
           {
             "children": [],
-            "flags": "ScopeFlags(StrictMode | Function | GetAccessor | Ambient)",
+            "flags": "ScopeFlags(StrictMode | Function | GetAccessor)",
             "id": 3,
             "node": "Function(<anonymous>)",
             "symbols": []
           },
           {
             "children": [],
-            "flags": "ScopeFlags(StrictMode | Function | Ambient)",
+            "flags": "ScopeFlags(StrictMode | Function)",
             "id": 4,
             "node": "Function(<anonymous>)",
             "symbols": []
           }
         ],
-        "flags": "ScopeFlags(StrictMode | Ambient)",
+        "flags": "ScopeFlags(StrictMode)",
         "id": 1,
         "node": "Class(AmbientFoo)",
         "symbols": []

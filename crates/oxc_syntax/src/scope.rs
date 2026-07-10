@@ -44,7 +44,6 @@ bitflags! {
         const DirectEval       = 1 << 10; // <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval#direct_and_indirect_eval>
         const TsConditional    = 1 << 11;
         const With             = 1 << 12; // `with (obj)`
-        const Ambient          = 1 << 13; // Declaration file or inside a `declare` declaration
         const Var = Self::Top.bits() | Self::Function.bits() | Self::ClassStaticBlock.bits() | Self::TsModuleBlock.bits();
     }
 }
@@ -63,7 +62,7 @@ impl ScopeFlags {
 
     #[inline]
     pub fn is_block(self) -> bool {
-        self.difference(Self::StrictMode | Self::Ambient).is_empty()
+        self.is_empty() || self == Self::StrictMode
     }
 
     #[inline]
@@ -94,11 +93,6 @@ impl ScopeFlags {
     #[inline]
     pub fn is_ts_module_block(self) -> bool {
         self.contains(Self::TsModuleBlock)
-    }
-
-    #[inline]
-    pub fn is_ambient(self) -> bool {
-        self.contains(Self::Ambient)
     }
 
     #[inline]
